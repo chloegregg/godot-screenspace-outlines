@@ -49,7 +49,8 @@ back={
 
 [layer_names]
 
-3d_render/layer_2="Outline"
+3d_render/layer_2="Outline1"
+3d_render/layer_3="Outline2"
 
 [physics]
 

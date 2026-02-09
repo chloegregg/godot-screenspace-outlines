@@ -2,6 +2,7 @@
 
 [ext_resource type="Material" uid="uid://dc0pr37eci4jj" path="res://outline_material.tres" id="1_0wfyh"]
 [ext_resource type="Script" uid="uid://jxace7wg0cvd" path="res://scripts/controlled_camera.gd" id="1_o5qli"]
+[ext_resource type="Shader" uid="uid://d0x5srnpx6hyd" path="res://shaders/offending.gdshader" id="2_tefeu"]
 [ext_resource type="Script" uid="uid://dwn3gn3nohenr" path="res://scripts/outline_camera.gd" id="3_sugp2"]
 [ext_resource type="Shader" uid="uid://cdmyro43jjj8g" path="res://shaders/outline_display.gdshader" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://csi4nm6vp6kyk" path="res://scripts/outline_display.gd" id="5_tbgi4"]
@@ -16,6 +17,10 @@ albedo_color = Color(0.28235295, 1, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_tbgi4"]
 size = Vector3(4, 1, 4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o6xl0"]
+render_priority = 0
+shader = ExtResource("2_tefeu")
 
 [sub_resource type="BoxMesh" id="BoxMesh_tefeu"]
 size = Vector3(2, 2, 1)
@@ -51,7 +56,7 @@ mesh = SubResource("BoxMesh_tbgi4")
 
 [node name="Wall" type="MeshInstance3D" parent="World" unique_id=716559895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028480053, -1.2287229)
-material_override = SubResource("StandardMaterial3D_jyhfs")
+material_override = SubResource("ShaderMaterial_o6xl0")
 mesh = SubResource("BoxMesh_tefeu")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World" unique_id=1888553501]
@@ -62,14 +67,25 @@ environment = SubResource("Environment_tefeu")
 
 [node name="MainCamera" type="Camera3D" parent="." unique_id=1024866081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.9688667)
-cull_mask = 1048573
+cull_mask = 1048569
 script = ExtResource("1_o5qli")
 
-[node name="OutlineCamera" type="Camera3D" parent="MainCamera" unique_id=1175394138 node_paths=PackedStringArray("viewport")]
+[node name="OutlineCamera1" type="Camera3D" parent="MainCamera" unique_id=1175394138 node_paths=PackedStringArray("viewport")]
+cull_mask = 1048571
 script = ExtResource("3_sugp2")
 viewport = NodePath("OutlineViewport")
+is_second = null
 
-[node name="OutlineViewport" type="SubViewport" parent="MainCamera/OutlineCamera" unique_id=1692389629]
+[node name="OutlineViewport" type="SubViewport" parent="MainCamera/OutlineCamera1" unique_id=1692389629]
+transparent_bg = true
+
+[node name="OutlineCamera2" type="Camera3D" parent="MainCamera" unique_id=540090301 node_paths=PackedStringArray("viewport")]
+cull_mask = 1048573
+script = ExtResource("3_sugp2")
+viewport = NodePath("OutlineViewport")
+is_second = true
+
+[node name="OutlineViewport" type="SubViewport" parent="MainCamera/OutlineCamera2" unique_id=2026543753]
 transparent_bg = true
 
 [node name="OutlineDisplayRect" type="ColorRect" parent="." unique_id=1494492279]
