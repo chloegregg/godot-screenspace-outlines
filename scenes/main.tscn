@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://buaupocsx34m6"]
+
+[ext_resource type="Material" uid="uid://dc0pr37eci4jj" path="res://outline_material.tres" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://jxace7wg0cvd" path="res://scripts/controlled_camera.gd" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dwn3gn3nohenr" path="res://scripts/outline_camera.gd" id="3_sugp2"]
+[ext_resource type="Shader" uid="uid://cdmyro43jjj8g" path="res://shaders/outline_display.gdshader" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://csi4nm6vp6kyk" path="res://scripts/outline_display.gd" id="5_tbgi4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sugp2"]
+next_pass = ExtResource("1_0wfyh")
+albedo_color = Color(0.28235295, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0wfyh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jyhfs"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tbgi4"]
+size = Vector3(4, 1, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tefeu"]
+size = Vector3(2, 2, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tbgi4"]
+
+[sub_resource type="Sky" id="Sky_tbgi4"]
+sky_material = SubResource("ProceduralSkyMaterial_tbgi4")
+
+[sub_resource type="Environment" id="Environment_tefeu"]
+background_mode = 2
+sky = SubResource("Sky_tbgi4")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tbgi4"]
+shader = ExtResource("4_jyhfs")
+shader_parameter/radius = 4
+shader_parameter/outline_colour = Color(0.69803923, 0.24705882, 0.7137255, 1)
+shader_parameter/outline_resolution_scale = 1.0
+
+[node name="Main" type="Node" unique_id=183165127]
+
+[node name="World" type="Node3D" parent="." unique_id=1753516084]
+
+[node name="Outlined" type="MeshInstance3D" parent="World" unique_id=46269447]
+layers = 3
+material_override = SubResource("StandardMaterial3D_sugp2")
+mesh = SubResource("BoxMesh_0wfyh")
+
+[node name="Floor" type="MeshInstance3D" parent="World" unique_id=1176778190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4270887, 0)
+material_override = SubResource("StandardMaterial3D_jyhfs")
+mesh = SubResource("BoxMesh_tbgi4")
+
+[node name="Wall" type="MeshInstance3D" parent="World" unique_id=716559895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028480053, -1.2287229)
+material_override = SubResource("StandardMaterial3D_jyhfs")
+mesh = SubResource("BoxMesh_tefeu")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World" unique_id=1888553501]
+transform = Transform3D(-0.014074228, 0.67754, -0.7353512, -0.7900308, 0.4432551, 0.42352843, 0.6129056, 0.58691096, 0.52903897, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=1106780319]
+environment = SubResource("Environment_tefeu")
+
+[node name="MainCamera" type="Camera3D" parent="." unique_id=1024866081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.9688667)
+cull_mask = 1048573
+script = ExtResource("1_o5qli")
+
+[node name="OutlineCamera" type="Camera3D" parent="MainCamera" unique_id=1175394138 node_paths=PackedStringArray("viewport")]
+script = ExtResource("3_sugp2")
+viewport = NodePath("OutlineViewport")
+
+[node name="OutlineViewport" type="SubViewport" parent="MainCamera/OutlineCamera" unique_id=1692389629]
+transparent_bg = true
+
+[node name="OutlineDisplayRect" type="ColorRect" parent="." unique_id=1494492279]
+material = SubResource("ShaderMaterial_tbgi4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("5_tbgi4")
+outline_resolution_scale = 4.0
